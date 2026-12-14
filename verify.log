@@ -1,0 +1,46 @@
+Script started on 2026-12-14 13:58:04+03:00 [COMMAND="ansible-inventory -i inventory.ini --graph; ansible webservers -i inventory.ini -m ping; ansible staging -i inventory.ini -m ping; ansible webservers -i inventory.ini -m ping --limit web2; ansible localhost -i inventory.ini -m ping" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="96" LINES="53"]
+@all:
+  |--@ungrouped:
+  |  |--localhost
+  |--@webservers:
+  |  |--@staging:
+  |  |  |--web1
+  |  |--@production:
+  |  |  |--web2
+[0;32mweb1 | SUCCESS => {[0m
+[0;32m    "ansible_facts": {[0m
+[0;32m        "discovered_interpreter_python": "/usr/bin/python3"[0m
+[0;32m    },[0m
+[0;32m    "changed": false,[0m
+[0;32m    "ping": "pong"[0m
+[0;32m}[0m
+[0;32mweb2 | SUCCESS => {[0m
+[0;32m    "ansible_facts": {[0m
+[0;32m        "discovered_interpreter_python": "/usr/bin/python3"[0m
+[0;32m    },[0m
+[0;32m    "changed": false,[0m
+[0;32m    "ping": "pong"[0m
+[0;32m}[0m
+[0;32mweb1 | SUCCESS => {[0m
+[0;32m    "ansible_facts": {[0m
+[0;32m        "discovered_interpreter_python": "/usr/bin/python3"[0m
+[0;32m    },[0m
+[0;32m    "changed": false,[0m
+[0;32m    "ping": "pong"[0m
+[0;32m}[0m
+[0;32mweb2 | SUCCESS => {[0m
+[0;32m    "ansible_facts": {[0m
+[0;32m        "discovered_interpreter_python": "/usr/bin/python3"[0m
+[0;32m    },[0m
+[0;32m    "changed": false,[0m
+[0;32m    "ping": "pong"[0m
+[0;32m}[0m
+[0;32mlocalhost | SUCCESS => {[0m
+[0;32m    "ansible_facts": {[0m
+[0;32m        "discovered_interpreter_python": "/usr/bin/python3"[0m
+[0;32m    },[0m
+[0;32m    "changed": false,[0m
+[0;32m    "ping": "pong"[0m
+[0;32m}[0m
+
+Script done on 2026-12-14 13:58:06+03:00 [COMMAND_EXIT_CODE="0"]
