@@ -1,0 +1,32 @@
+---
+- name: Deploy configurable Nginx static site
+  hosts: ubuntu
+  become: true
+
+  vars:
+    app_name: second-site
+    root_dir: /var/www/second-site
+    nginx_port: 9090
+
+  tasks:
+    - name: Ensure site root directory exists
+      ansible.builtin.file:
+        path: "{{ root_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Render index.html from template
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{ root_dir }}/index.html"
+        mode: "0644"
+
+    - name: Render nginx site configuration
+      ansible.builtin.template:
+        src: templates/nginx-site.conf.j2
+        dest: /etc/nginx/conf.d/site.conf
+        mode: "0644"
+
+    - name: Reload nginx to pick up new configuration
+      ansible.builtin.command: nginx -s reload
+      changed_when: true
